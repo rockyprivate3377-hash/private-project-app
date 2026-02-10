@@ -1,13 +1,38 @@
-import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, ActivityIndicator, RefreshControl } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Header } from '../components/Header';
 import { Colors } from '../constants/Colors';
+import { api } from '../contexts/AuthContext';
 
 export default function Repairs() {
   const router = useRouter();
+  const [repairs, setRepairs] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+
+  useEffect(() => {
+    fetchRepairs();
+  }, []);
+
+  const fetchRepairs = async () => {
+    try {
+      const response = await api.get('/api/repairs');
+      setRepairs(response.data.repairs || []);
+    } catch (error) {
+      console.error('Error fetching repairs:', error);
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  };
+
+  const onRefresh = () => {
+    setRefreshing(true);
+    fetchRepairs();
+  };
   
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
@@ -17,13 +42,39 @@ export default function Repairs() {
           <Ionicons name="arrow-back" size={24} color={Colors.primary} />
         </TouchableOpacity>
         <Text style={styles.title}>Repairs</Text>
-        <View style={{ width: 40 }} />
+        <TouchableOpacity style={styles.addButton} onPress={() => router.push('/add-repair')}>
+          <Ionicons name="add-circle" size={32} color={Colors.primary} />
+        </TouchableOpacity>
       </View>
-      <View style={styles.content}>
-        <Ionicons name="construct" size={64} color={Colors.textSecondary} />
-        <Text style={styles.text}>Repairs Module</Text>
-        <Text style={styles.subtext}>Coming Soon</Text>
-      </View>
+      {loading ? (
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color={Colors.primary} />
+        </View>
+      ) : (
+        <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
+          {repairs.length === 0 ? (
+            <View style={styles.emptyContainer}>
+              <Ionicons name="construct-outline" size={64} color={Colors.textSecondary} />
+              <Text style={styles.emptyText}>No repairs available</Text>
+            </View>
+          ) : (
+            repairs.map((repair) => (
+              <View key={repair.repair_id} style={styles.card}>
+                <View style={styles.cardHeader}>
+                  <Ionicons name="construct" size={24} color={Colors.primary} />
+                  <View style={styles.cardHeaderText}>
+                    <Text style={styles.cardBrand}>{repair.brand} {repair.model}</Text>
+                    <Text style={styles.cardSerial}>{repair.customer_name}</Text>
+                  </View>
+                  <View style={[styles.statusBadge, { backgroundColor: repair.repair_status === 'Completed' ? Colors.success : Colors.warning }]}>
+                    <Text style={styles.statusText}>{repair.repair_status}</Text>
+                  </View>
+                </View>
+              </View>
+            ))
+          )}
+        </ScrollView>
+      )}
     </SafeAreaView>
   );
 }
