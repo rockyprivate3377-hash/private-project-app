@@ -115,7 +115,7 @@ export default function MobileStock() {
                     <Text style={styles.specValue}>{stock.distributor_name}</Text>
                   </View>
                 </View>
-              </View>
+              </TouchableOpacity>
             ))
           )}
         </ScrollView>
