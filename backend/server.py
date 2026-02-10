@@ -71,7 +71,12 @@ async def send_otp(request: SendOTPRequest):
     await send_otp_email(request.email, otp)
     await store_otp(request.email, otp)
     
-    return {"message": "OTP sent successfully", "email": request.email}
+    # DEV MODE: Return OTP in response for testing
+    return {
+        "message": "OTP sent successfully",
+        "email": request.email,
+        "dev_otp": otp  # Only for development - remove in production
+    }
 
 @api_router.post("/auth/verify-otp", response_model=TokenResponse)
 async def verify_otp_endpoint(request: VerifyOTPRequest):
