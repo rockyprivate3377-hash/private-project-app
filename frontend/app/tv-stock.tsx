@@ -5,7 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Header } from '../components/Header';
 import { Colors } from '../constants/Colors';
-import { api } from '../services/api';
+import { api } from '../contexts/AuthContext';
 
 export default function TVStock() {
   const router = useRouter();
