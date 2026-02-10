@@ -9,7 +9,7 @@ import { api } from '../services/api';
 
 export default function TVStock() {
   const router = useRouter();
-  const [stocks, setStocks] = useState<any[]>([]);
+  const [stocks, setStocks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
 
