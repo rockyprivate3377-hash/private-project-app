@@ -51,7 +51,7 @@ export default function MobileStock() {
           <Ionicons name="arrow-back" size={24} color={Colors.primary} />
         </TouchableOpacity>
         <Text style={styles.title}>Mobile Stock</Text>
-        <TouchableOpacity style={styles.addButton}>
+        <TouchableOpacity style={styles.addButton} onPress={() => router.push('/add-mobile-stock')}>
           <Ionicons name="add-circle" size={32} color={Colors.primary} />
         </TouchableOpacity>
       </View>
