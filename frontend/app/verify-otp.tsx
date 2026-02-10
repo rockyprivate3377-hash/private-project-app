@@ -88,6 +88,15 @@ export default function VerifyOTP() {
               />
             </View>
 
+            {devOtp && (
+              <View style={styles.devModeBox}>
+                <Ionicons name="code" size={20} color="#059669" />
+                <Text style={styles.devModeText}>
+                  🔓 DEV MODE: OTP is auto-filled: <Text style={styles.devOtpCode}>{devOtp}</Text>
+                </Text>
+              </View>
+            )}
+
             <TouchableOpacity
               style={[styles.button, loading && styles.buttonDisabled]}
               onPress={handleVerifyOTP}
