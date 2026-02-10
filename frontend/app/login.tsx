@@ -29,11 +29,24 @@ export default function Login() {
 
     setLoading(true);
     try {
-      await api.post('/api/auth/send-otp', { email: email.trim() });
-      Alert.alert('Success', 'OTP sent to your email. Check the backend logs!');
+      const response = await api.post('/api/auth/send-otp', { email: email.trim() });
+      
+      // DEV MODE: Show OTP in alert for easy testing
+      const devOtp = response.data.dev_otp;
+      if (devOtp) {
+        Alert.alert(
+          '🔐 OTP Sent (DEV MODE)',
+          `Your OTP is: ${devOtp}\n\nThis will auto-fill on the next screen.`,
+          [{ text: 'Continue' }]
+        );
+      }
+      
       router.push({
         pathname: '/verify-otp',
-        params: { email: email.trim() },
+        params: { 
+          email: email.trim(),
+          devOtp: devOtp || '' // Pass OTP to next screen
+        },
       });
     } catch (error: any) {
       const message = error.response?.data?.detail || 'Failed to send OTP';
