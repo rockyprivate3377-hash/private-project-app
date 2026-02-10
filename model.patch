@@ -1,8 +1,22 @@
-diff --git a/frontend/app/tv-stock.tsx b/frontend/app/tv-stock.tsx
-index d47c965..1bd631a 100644
---- a/frontend/app/tv-stock.tsx
-+++ b/frontend/app/tv-stock.tsx
-@@ -81,7 +81,7 @@ export default function TVStock() {
+diff --git a/frontend/app/accessories-stock.tsx b/frontend/app/accessories-stock.tsx
+index a76659b..6431f70 100644
+--- a/frontend/app/accessories-stock.tsx
++++ b/frontend/app/accessories-stock.tsx
+@@ -60,7 +60,12 @@ export default function AccessoriesStockScreen() {
+             </View>
+           ) : (
+             stocks.map((stock) => (
+-              <View key={stock.stock_id} style={styles.card}>
++              <TouchableOpacity 
++                key={stock.stock_id} 
++                style={styles.card}
++                onPress={() => router.push(`/accessories-stock-detail?id=${stock.stock_id}`)}
++                activeOpacity={0.7}
++              >
+                 <View style={styles.cardHeader}>
+                   <Ionicons name="headset" size={24} color={Colors.primary} />
+                   <View style={styles.cardHeaderText}>
+@@ -77,7 +82,7 @@ export default function AccessoriesStockScreen() {
                      <Text style={styles.specValue}>₹{stock.purchase_price}</Text>
                    </View>
                  </View>
@@ -12,16 +26,16 @@ index d47c965..1bd631a 100644
            )}
          </ScrollView>
 diff --git a/model.patch b/model.patch
-index c9c52dd..e69de29 100644
+index f3783a0..e69de29 100644
 --- a/model.patch
 +++ b/model.patch
-@@ -1,356 +0,0 @@
--diff --git a/frontend/app/mobile-stock.tsx b/frontend/app/mobile-stock.tsx
--index e831a7f..e756d95 100644
----- a/frontend/app/mobile-stock.tsx
--+++ b/frontend/app/mobile-stock.tsx
--@@ -115,7 +115,7 @@ export default function MobileStock() {
--                     <Text style={styles.specValue}>{stock.distributor_name}</Text>
+@@ -1,374 +0,0 @@
+-diff --git a/frontend/app/tv-stock.tsx b/frontend/app/tv-stock.tsx
+-index d47c965..1bd631a 100644
+---- a/frontend/app/tv-stock.tsx
+-+++ b/frontend/app/tv-stock.tsx
+-@@ -81,7 +81,7 @@ export default function TVStock() {
+-                     <Text style={styles.specValue}>₹{stock.purchase_price}</Text>
 -                   </View>
 -                 </View>
 --              </View>
@@ -30,345 +44,363 @@ index c9c52dd..e69de29 100644
 -           )}
 -         </ScrollView>
 -diff --git a/model.patch b/model.patch
--index 5ae0eb9..e69de29 100644
+-index c9c52dd..e69de29 100644
 ---- a/model.patch
 -+++ b/model.patch
--@@ -1,338 +0,0 @@
---diff --git a/frontend/app/repairs.tsx b/frontend/app/repairs.tsx
---index 2525420..7bef4dd 100644
------ a/frontend/app/repairs.tsx
---+++ b/frontend/app/repairs.tsx
---@@ -83,18 +83,18 @@ const styles = StyleSheet.create({
---   container: { flex: 1, backgroundColor: Colors.background },
---   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 12, backgroundColor: Colors.surface, borderBottomWidth: 1, borderBottomColor: Colors.border },
---   backButton: { padding: 8 },
----  addButton: { padding: 4 },
---   title: { fontSize: 20, fontWeight: 'bold', color: Colors.text },
---+  addButton: { padding: 4 },
---   loadingContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
---   scrollView: { flex: 1 },
---   scrollContent: { padding: 16 },
----  emptyContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingTop: 100 },
----  emptyText: { fontSize: 16, color: Colors.textSecondary, marginTop: 16 },
----  card: { backgroundColor: Colors.surface, borderRadius: 12, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: Colors.border },
---+  emptyContainer: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 64 },
---+  emptyText: { fontSize: 18, fontWeight: '600', color: Colors.text, marginTop: 16 },
---+  card: { backgroundColor: Colors.surface, borderRadius: 12, padding: 16, marginBottom: 16 },
---   cardHeader: { flexDirection: 'row', alignItems: 'center' },
---   cardHeaderText: { flex: 1, marginLeft: 12 },
---   cardBrand: { fontSize: 16, fontWeight: '600', color: Colors.text },
----  cardSerial: { fontSize: 14, color: Colors.textSecondary, marginTop: 2 },
----  statusBadge: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12 },
----  statusText: { fontSize: 12, fontWeight: '600', color: Colors.surface },
---+  cardSerial: { fontSize: 12, color: Colors.textSecondary, marginTop: 2 },
---+  statusBadge: { borderRadius: 12, paddingHorizontal: 12, paddingVertical: 4 },
---+  statusText: { color: '#fff', fontSize: 12, fontWeight: 'bold' },
--- });
---\ No newline at end of file
+-@@ -1,356 +0,0 @@
+--diff --git a/frontend/app/mobile-stock.tsx b/frontend/app/mobile-stock.tsx
+--index e831a7f..e756d95 100644
+----- a/frontend/app/mobile-stock.tsx
+--+++ b/frontend/app/mobile-stock.tsx
+--@@ -115,7 +115,7 @@ export default function MobileStock() {
+--                     <Text style={styles.specValue}>{stock.distributor_name}</Text>
+--                   </View>
+--                 </View>
+---              </View>
+--+              </TouchableOpacity>
+--             ))
+--           )}
+--         </ScrollView>
 --diff --git a/model.patch b/model.patch
---index 5ca98de..e69de29 100644
+--index 5ae0eb9..e69de29 100644
 ----- a/model.patch
 --+++ b/model.patch
---@@ -1,302 +0,0 @@
+--@@ -1,338 +0,0 @@
 ---diff --git a/frontend/app/repairs.tsx b/frontend/app/repairs.tsx
----index f01e6fc..2525420 100644
+---index 2525420..7bef4dd 100644
 ------ a/frontend/app/repairs.tsx
 ---+++ b/frontend/app/repairs.tsx
----@@ -1,13 +1,38 @@
-----import React from 'react';
-----import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
----+import React, { useState, useEffect } from 'react';
----+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, ActivityIndicator, RefreshControl } from 'react-native';
---- import { SafeAreaView } from 'react-native-safe-area-context';
---- import { Ionicons } from '@expo/vector-icons';
---- import { useRouter } from 'expo-router';
---- import { Header } from '../components/Header';
---- import { Colors } from '../constants/Colors';
----+import { api } from '../contexts/AuthContext';
---- 
---- export default function Repairs() {
----   const router = useRouter();
----+  const [repairs, setRepairs] = useState([]);
----+  const [loading, setLoading] = useState(true);
----+  const [refreshing, setRefreshing] = useState(false);
----+
----+  useEffect(() => {
----+    fetchRepairs();
----+  }, []);
----+
----+  const fetchRepairs = async () => {
----+    try {
----+      const response = await api.get('/api/repairs');
----+      setRepairs(response.data.repairs || []);
----+    } catch (error) {
----+      console.error('Error fetching repairs:', error);
----+    } finally {
----+      setLoading(false);
----+      setRefreshing(false);
----+    }
----+  };
----+
----+  const onRefresh = () => {
----+    setRefreshing(true);
----+    fetchRepairs();
----+  };
----   
----   return (
----     <SafeAreaView style={styles.container} edges={['top']}>
----@@ -17,13 +42,39 @@ export default function Repairs() {
----           <Ionicons name="arrow-back" size={24} color={Colors.primary} />
----         </TouchableOpacity>
----         <Text style={styles.title}>Repairs</Text>
-----        <View style={{ width: 40 }} />
-----      </View>
-----      <View style={styles.content}>
-----        <Ionicons name="construct" size={64} color={Colors.textSecondary} />
-----        <Text style={styles.text}>Repairs Module</Text>
-----        <Text style={styles.subtext}>Coming Soon</Text>
----+        <TouchableOpacity style={styles.addButton} onPress={() => router.push('/add-repair')}>
----+          <Ionicons name="add-circle" size={32} color={Colors.primary} />
----+        </TouchableOpacity>
----       </View>
----+      {loading ? (
----+        <View style={styles.loadingContainer}>
----+          <ActivityIndicator size="large" color={Colors.primary} />
----+        </View>
----+      ) : (
----+        <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
----+          {repairs.length === 0 ? (
----+            <View style={styles.emptyContainer}>
----+              <Ionicons name="construct-outline" size={64} color={Colors.textSecondary} />
----+              <Text style={styles.emptyText}>No repairs available</Text>
----+            </View>
----+          ) : (
----+            repairs.map((repair) => (
----+              <View key={repair.repair_id} style={styles.card}>
----+                <View style={styles.cardHeader}>
----+                  <Ionicons name="construct" size={24} color={Colors.primary} />
----+                  <View style={styles.cardHeaderText}>
----+                    <Text style={styles.cardBrand}>{repair.brand} {repair.model}</Text>
----+                    <Text style={styles.cardSerial}>{repair.customer_name}</Text>
----+                  </View>
----+                  <View style={[styles.statusBadge, { backgroundColor: repair.repair_status === 'Completed' ? Colors.success : Colors.warning }]}>
----+                    <Text style={styles.statusText}>{repair.repair_status}</Text>
----+                  </View>
----+                </View>
----+              </View>
----+            ))
----+          )}
----+        </ScrollView>
----+      )}
----     </SafeAreaView>
----   );
---- }
----@@ -32,8 +83,18 @@ const styles = StyleSheet.create({
+---@@ -83,18 +83,18 @@ const styles = StyleSheet.create({
 ---   container: { flex: 1, backgroundColor: Colors.background },
 ---   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 12, backgroundColor: Colors.surface, borderBottomWidth: 1, borderBottomColor: Colors.border },
 ---   backButton: { padding: 8 },
----+  addButton: { padding: 4 },
+----  addButton: { padding: 4 },
 ---   title: { fontSize: 20, fontWeight: 'bold', color: Colors.text },
-----  content: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 16 },
-----  text: { fontSize: 18, fontWeight: '600', color: Colors.text, marginTop: 16 },
-----  subtext: { fontSize: 14, color: Colors.textSecondary, marginTop: 8 },
----+  loadingContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
----+  scrollView: { flex: 1 },
----+  scrollContent: { padding: 16 },
----+  emptyContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingTop: 100 },
----+  emptyText: { fontSize: 16, color: Colors.textSecondary, marginTop: 16 },
----+  card: { backgroundColor: Colors.surface, borderRadius: 12, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: Colors.border },
----+  cardHeader: { flexDirection: 'row', alignItems: 'center' },
----+  cardHeaderText: { flex: 1, marginLeft: 12 },
----+  cardBrand: { fontSize: 16, fontWeight: '600', color: Colors.text },
----+  cardSerial: { fontSize: 14, color: Colors.textSecondary, marginTop: 2 },
----+  statusBadge: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12 },
----+  statusText: { fontSize: 12, fontWeight: '600', color: Colors.surface },
+---+  addButton: { padding: 4 },
+---   loadingContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+---   scrollView: { flex: 1 },
+---   scrollContent: { padding: 16 },
+----  emptyContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingTop: 100 },
+----  emptyText: { fontSize: 16, color: Colors.textSecondary, marginTop: 16 },
+----  card: { backgroundColor: Colors.surface, borderRadius: 12, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: Colors.border },
+---+  emptyContainer: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 64 },
+---+  emptyText: { fontSize: 18, fontWeight: '600', color: Colors.text, marginTop: 16 },
+---+  card: { backgroundColor: Colors.surface, borderRadius: 12, padding: 16, marginBottom: 16 },
+---   cardHeader: { flexDirection: 'row', alignItems: 'center' },
+---   cardHeaderText: { flex: 1, marginLeft: 12 },
+---   cardBrand: { fontSize: 16, fontWeight: '600', color: Colors.text },
+----  cardSerial: { fontSize: 14, color: Colors.textSecondary, marginTop: 2 },
+----  statusBadge: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12 },
+----  statusText: { fontSize: 12, fontWeight: '600', color: Colors.surface },
+---+  cardSerial: { fontSize: 12, color: Colors.textSecondary, marginTop: 2 },
+---+  statusBadge: { borderRadius: 12, paddingHorizontal: 12, paddingVertical: 4 },
+---+  statusText: { color: '#fff', fontSize: 12, fontWeight: 'bold' },
 --- });
 ---\ No newline at end of file
 ---diff --git a/model.patch b/model.patch
----index 121b7c9..b121bb1 100644
+---index 5ca98de..e69de29 100644
 ------ a/model.patch
 ---+++ b/model.patch
----@@ -1,183 +0,0 @@
-----diff --git a/frontend/app/tv-stock.tsx b/frontend/app/tv-stock.tsx
-----index a42ed95..13cfd5e 100644
-------- a/frontend/app/tv-stock.tsx
-----+++ b/frontend/app/tv-stock.tsx
-----@@ -90,21 +90,21 @@ const styles = StyleSheet.create({
+---@@ -1,302 +0,0 @@
+----diff --git a/frontend/app/repairs.tsx b/frontend/app/repairs.tsx
+----index f01e6fc..2525420 100644
+------- a/frontend/app/repairs.tsx
+----+++ b/frontend/app/repairs.tsx
+----@@ -1,13 +1,38 @@
+-----import React from 'react';
+-----import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+----+import React, { useState, useEffect } from 'react';
+----+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, ActivityIndicator, RefreshControl } from 'react-native';
+---- import { SafeAreaView } from 'react-native-safe-area-context';
+---- import { Ionicons } from '@expo/vector-icons';
+---- import { useRouter } from 'expo-router';
+---- import { Header } from '../components/Header';
+---- import { Colors } from '../constants/Colors';
+----+import { api } from '../contexts/AuthContext';
+---- 
+---- export default function Repairs() {
+----   const router = useRouter();
+----+  const [repairs, setRepairs] = useState([]);
+----+  const [loading, setLoading] = useState(true);
+----+  const [refreshing, setRefreshing] = useState(false);
+----+
+----+  useEffect(() => {
+----+    fetchRepairs();
+----+  }, []);
+----+
+----+  const fetchRepairs = async () => {
+----+    try {
+----+      const response = await api.get('/api/repairs');
+----+      setRepairs(response.data.repairs || []);
+----+    } catch (error) {
+----+      console.error('Error fetching repairs:', error);
+----+    } finally {
+----+      setLoading(false);
+----+      setRefreshing(false);
+----+    }
+----+  };
+----+
+----+  const onRefresh = () => {
+----+    setRefreshing(true);
+----+    fetchRepairs();
+----+  };
+----   
+----   return (
+----     <SafeAreaView style={styles.container} edges={['top']}>
+----@@ -17,13 +42,39 @@ export default function Repairs() {
+----           <Ionicons name="arrow-back" size={24} color={Colors.primary} />
+----         </TouchableOpacity>
+----         <Text style={styles.title}>Repairs</Text>
+-----        <View style={{ width: 40 }} />
+-----      </View>
+-----      <View style={styles.content}>
+-----        <Ionicons name="construct" size={64} color={Colors.textSecondary} />
+-----        <Text style={styles.text}>Repairs Module</Text>
+-----        <Text style={styles.subtext}>Coming Soon</Text>
+----+        <TouchableOpacity style={styles.addButton} onPress={() => router.push('/add-repair')}>
+----+          <Ionicons name="add-circle" size={32} color={Colors.primary} />
+----+        </TouchableOpacity>
+----       </View>
+----+      {loading ? (
+----+        <View style={styles.loadingContainer}>
+----+          <ActivityIndicator size="large" color={Colors.primary} />
+----+        </View>
+----+      ) : (
+----+        <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
+----+          {repairs.length === 0 ? (
+----+            <View style={styles.emptyContainer}>
+----+              <Ionicons name="construct-outline" size={64} color={Colors.textSecondary} />
+----+              <Text style={styles.emptyText}>No repairs available</Text>
+----+            </View>
+----+          ) : (
+----+            repairs.map((repair) => (
+----+              <View key={repair.repair_id} style={styles.card}>
+----+                <View style={styles.cardHeader}>
+----+                  <Ionicons name="construct" size={24} color={Colors.primary} />
+----+                  <View style={styles.cardHeaderText}>
+----+                    <Text style={styles.cardBrand}>{repair.brand} {repair.model}</Text>
+----+                    <Text style={styles.cardSerial}>{repair.customer_name}</Text>
+----+                  </View>
+----+                  <View style={[styles.statusBadge, { backgroundColor: repair.repair_status === 'Completed' ? Colors.success : Colors.warning }]}>
+----+                    <Text style={styles.statusText}>{repair.repair_status}</Text>
+----+                  </View>
+----+                </View>
+----+              </View>
+----+            ))
+----+          )}
+----+        </ScrollView>
+----+      )}
+----     </SafeAreaView>
+----   );
+---- }
+----@@ -32,8 +83,18 @@ const styles = StyleSheet.create({
+----   container: { flex: 1, backgroundColor: Colors.background },
 ----   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 12, backgroundColor: Colors.surface, borderBottomWidth: 1, borderBottomColor: Colors.border },
 ----   backButton: { padding: 8 },
-----   title: { fontSize: 20, fontWeight: 'bold', color: Colors.text },
------  addButton: { padding: 8 },
 ----+  addButton: { padding: 4 },
-----   loadingContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-----   scrollView: { flex: 1 },
-----   scrollContent: { padding: 16 },
------  emptyContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingTop: 100 },
------  emptyText: { fontSize: 16, color: Colors.textSecondary, marginTop: 16 },
------  card: { backgroundColor: Colors.surface, borderRadius: 12, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: Colors.border },
-----+  emptyContainer: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 64 },
-----+  emptyText: { fontSize: 18, fontWeight: '600', color: Colors.text, marginTop: 16 },
-----+  card: { backgroundColor: Colors.surface, borderRadius: 12, padding: 16, marginBottom: 16 },
-----   cardHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
-----   cardHeaderText: { flex: 1, marginLeft: 12 },
-----   cardBrand: { fontSize: 16, fontWeight: '600', color: Colors.text },
------  cardSerial: { fontSize: 14, color: Colors.textSecondary, marginTop: 2 },
------  quantityBadge: { backgroundColor: Colors.primary, borderRadius: 12, paddingHorizontal: 8, paddingVertical: 4 },
------  quantityText: { color: 'white', fontSize: 12, fontWeight: '600' },
------  cardBody: { paddingTop: 8, borderTopWidth: 1, borderTopColor: Colors.border },
------  specRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 },
-----+  cardSerial: { fontSize: 12, color: Colors.textSecondary, marginTop: 2 },
-----+  quantityBadge: { backgroundColor: Colors.primary, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 4 },
-----+  quantityText: { color: '#fff', fontSize: 14, fontWeight: 'bold' },
-----+  cardBody: { gap: 8 },
-----+  specRow: { flexDirection: 'row', justifyContent: 'space-between' },
-----   specLabel: { fontSize: 14, color: Colors.textSecondary },
------  specValue: { fontSize: 14, fontWeight: '500', color: Colors.text },
-----+  specValue: { fontSize: 14, fontWeight: '600', color: Colors.text },
+----   title: { fontSize: 20, fontWeight: 'bold', color: Colors.text },
+-----  content: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 16 },
+-----  text: { fontSize: 18, fontWeight: '600', color: Colors.text, marginTop: 16 },
+-----  subtext: { fontSize: 14, color: Colors.textSecondary, marginTop: 8 },
+----+  loadingContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+----+  scrollView: { flex: 1 },
+----+  scrollContent: { padding: 16 },
+----+  emptyContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingTop: 100 },
+----+  emptyText: { fontSize: 16, color: Colors.textSecondary, marginTop: 16 },
+----+  card: { backgroundColor: Colors.surface, borderRadius: 12, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: Colors.border },
+----+  cardHeader: { flexDirection: 'row', alignItems: 'center' },
+----+  cardHeaderText: { flex: 1, marginLeft: 12 },
+----+  cardBrand: { fontSize: 16, fontWeight: '600', color: Colors.text },
+----+  cardSerial: { fontSize: 14, color: Colors.textSecondary, marginTop: 2 },
+----+  statusBadge: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12 },
+----+  statusText: { fontSize: 12, fontWeight: '600', color: Colors.surface },
 ---- });
 ----\ No newline at end of file
 ----diff --git a/model.patch b/model.patch
-----index a459699..e69de29 100644
+----index 121b7c9..b121bb1 100644
 ------- a/model.patch
 ----+++ b/model.patch
-----@@ -1,141 +0,0 @@
+----@@ -1,183 +0,0 @@
 -----diff --git a/frontend/app/tv-stock.tsx b/frontend/app/tv-stock.tsx
------index b510e6c..a42ed95 100644
+-----index a42ed95..13cfd5e 100644
 -------- a/frontend/app/tv-stock.tsx
 -----+++ b/frontend/app/tv-stock.tsx
------@@ -1,13 +1,38 @@
-------import React from 'react';
-------import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
------+import React, { useState, useEffect } from 'react';
------+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, ActivityIndicator, RefreshControl } from 'react-native';
------ import { SafeAreaView } from 'react-native-safe-area-context';
------ import { Ionicons } from '@expo/vector-icons';
------ import { useRouter } from 'expo-router';
------ import { Header } from '../components/Header';
------ import { Colors } from '../constants/Colors';
------+import { api } from '../services/api';
------ 
------ export default function TVStock() {
------   const router = useRouter();
------+  const [stocks, setStocks] = useState([]);
------+  const [loading, setLoading] = useState(true);
------+  const [refreshing, setRefreshing] = useState(false);
------+
------+  useEffect(() => {
------+    fetchStocks();
------+  }, []);
------+
------+  const fetchStocks = async () => {
------+    try {
------+      const response = await api.get('/api/tv-stock');
------+      setStocks(response.data.stocks || []);
------+    } catch (error) {
------+      console.error('Error fetching stocks:', error);
------+    } finally {
------+      setLoading(false);
------+      setRefreshing(false);
------+    }
------+  };
------+
------+  const onRefresh = () => {
------+    setRefreshing(true);
------+    fetchStocks();
------+  };
------   
------   return (
------     <SafeAreaView style={styles.container} edges={['top']}>
------@@ -17,13 +42,45 @@ export default function TVStock() {
------           <Ionicons name="arrow-back" size={24} color={Colors.primary} />
------         </TouchableOpacity>
------         <Text style={styles.title}>TV Stock</Text>
-------        <View style={{ width: 40 }} />
-------      </View>
-------      <View style={styles.content}>
-------        <Ionicons name="tv" size={64} color={Colors.textSecondary} />
-------        <Text style={styles.text}>TV Stock Module</Text>
-------        <Text style={styles.subtext}>Coming Soon</Text>
------+        <TouchableOpacity style={styles.addButton} onPress={() => router.push('/add-tv-stock')}>
------+          <Ionicons name="add-circle" size={32} color={Colors.primary} />
------+        </TouchableOpacity>
------       </View>
------+      {loading ? (
------+        <View style={styles.loadingContainer}>
------+          <ActivityIndicator size="large" color={Colors.primary} />
------+        </View>
------+      ) : (
------+        <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
------+          {stocks.length === 0 ? (
------+            <View style={styles.emptyContainer}>
------+              <Ionicons name="tv-outline" size={64} color={Colors.textSecondary} />
------+              <Text style={styles.emptyText}>No TV stock available</Text>
------+            </View>
------+          ) : (
------+            stocks.map((stock) => (
------+              <View key={stock.stock_id} style={styles.card}>
------+                <View style={styles.cardHeader}>
------+                  <Ionicons name="tv" size={24} color={Colors.primary} />
------+                  <View style={styles.cardHeaderText}>
------+                    <Text style={styles.cardBrand}>{stock.display_size}&quot; TV</Text>
------+                    <Text style={styles.cardSerial}>{stock.resolution || 'N/A'}</Text>
------+                  </View>
------+                  <View style={styles.quantityBadge}>
------+                    <Text style={styles.quantityText}>{stock.quantity}</Text>
------+                  </View>
------+                </View>
------+                <View style={styles.cardBody}>
------+                  <View style={styles.specRow}>
------+                    <Text style={styles.specLabel}>Price:</Text>
------+                    <Text style={styles.specValue}>₹{stock.purchase_price}</Text>
------+                  </View>
------+                </View>
------+              </View>
------+            ))
------+          )}
------+        </ScrollView>
------+      )}
------     </SafeAreaView>
------   );
------ }
------@@ -33,7 +90,21 @@ const styles = StyleSheet.create({
+-----@@ -90,21 +90,21 @@ const styles = StyleSheet.create({
 -----   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 12, backgroundColor: Colors.surface, borderBottomWidth: 1, borderBottomColor: Colors.border },
 -----   backButton: { padding: 8 },
 -----   title: { fontSize: 20, fontWeight: 'bold', color: Colors.text },
-------  content: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 16 },
-------  text: { fontSize: 18, fontWeight: '600', color: Colors.text, marginTop: 16 },
-------  subtext: { fontSize: 14, color: Colors.textSecondary, marginTop: 8 },
------+  addButton: { padding: 8 },
------+  loadingContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
------+  scrollView: { flex: 1 },
------+  scrollContent: { padding: 16 },
------+  emptyContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingTop: 100 },
------+  emptyText: { fontSize: 16, color: Colors.textSecondary, marginTop: 16 },
------+  card: { backgroundColor: Colors.surface, borderRadius: 12, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: Colors.border },
------+  cardHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
------+  cardHeaderText: { flex: 1, marginLeft: 12 },
------+  cardBrand: { fontSize: 16, fontWeight: '600', color: Colors.text },
------+  cardSerial: { fontSize: 14, color: Colors.textSecondary, marginTop: 2 },
------+  quantityBadge: { backgroundColor: Colors.primary, borderRadius: 12, paddingHorizontal: 8, paddingVertical: 4 },
------+  quantityText: { color: 'white', fontSize: 12, fontWeight: '600' },
------+  cardBody: { paddingTop: 8, borderTopWidth: 1, borderTopColor: Colors.border },
------+  specRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 },
------+  specLabel: { fontSize: 14, color: Colors.textSecondary },
------+  specValue: { fontSize: 14, fontWeight: '500', color: Colors.text },
+------  addButton: { padding: 8 },
+-----+  addButton: { padding: 4 },
+-----   loadingContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+-----   scrollView: { flex: 1 },
+-----   scrollContent: { padding: 16 },
+------  emptyContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingTop: 100 },
+------  emptyText: { fontSize: 16, color: Colors.textSecondary, marginTop: 16 },
+------  card: { backgroundColor: Colors.surface, borderRadius: 12, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: Colors.border },
+-----+  emptyContainer: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 64 },
+-----+  emptyText: { fontSize: 18, fontWeight: '600', color: Colors.text, marginTop: 16 },
+-----+  card: { backgroundColor: Colors.surface, borderRadius: 12, padding: 16, marginBottom: 16 },
+-----   cardHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
+-----   cardHeaderText: { flex: 1, marginLeft: 12 },
+-----   cardBrand: { fontSize: 16, fontWeight: '600', color: Colors.text },
+------  cardSerial: { fontSize: 14, color: Colors.textSecondary, marginTop: 2 },
+------  quantityBadge: { backgroundColor: Colors.primary, borderRadius: 12, paddingHorizontal: 8, paddingVertical: 4 },
+------  quantityText: { color: 'white', fontSize: 12, fontWeight: '600' },
+------  cardBody: { paddingTop: 8, borderTopWidth: 1, borderTopColor: Colors.border },
+------  specRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 },
+-----+  cardSerial: { fontSize: 12, color: Colors.textSecondary, marginTop: 2 },
+-----+  quantityBadge: { backgroundColor: Colors.primary, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 4 },
+-----+  quantityText: { color: '#fff', fontSize: 14, fontWeight: 'bold' },
+-----+  cardBody: { gap: 8 },
+-----+  specRow: { flexDirection: 'row', justifyContent: 'space-between' },
+-----   specLabel: { fontSize: 14, color: Colors.textSecondary },
+------  specValue: { fontSize: 14, fontWeight: '500', color: Colors.text },
+-----+  specValue: { fontSize: 14, fontWeight: '600', color: Colors.text },
 ----- });
 -----\ No newline at end of file
 -----diff --git a/model.patch b/model.patch
------index d246947..a1570cb 100644
+-----index a459699..e69de29 100644
 -------- a/model.patch
 -----+++ b/model.patch
------@@ -1,13 +0,0 @@
-------diff --git a/frontend/app/mobile-stock.tsx b/frontend/app/mobile-stock.tsx
-------index 930660a..7fc0a64 100644
---------- a/frontend/app/mobile-stock.tsx
-------+++ b/frontend/app/mobile-stock.tsx
-------@@ -51,7 +51,7 @@ export default function MobileStock() {
+-----@@ -1,141 +0,0 @@
+------diff --git a/frontend/app/tv-stock.tsx b/frontend/app/tv-stock.tsx
+------index b510e6c..a42ed95 100644
+--------- a/frontend/app/tv-stock.tsx
+------+++ b/frontend/app/tv-stock.tsx
+------@@ -1,13 +1,38 @@
+-------import React from 'react';
+-------import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+------+import React, { useState, useEffect } from 'react';
+------+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, ActivityIndicator, RefreshControl } from 'react-native';
+------ import { SafeAreaView } from 'react-native-safe-area-context';
+------ import { Ionicons } from '@expo/vector-icons';
+------ import { useRouter } from 'expo-router';
+------ import { Header } from '../components/Header';
+------ import { Colors } from '../constants/Colors';
+------+import { api } from '../services/api';
+------ 
+------ export default function TVStock() {
+------   const router = useRouter();
+------+  const [stocks, setStocks] = useState([]);
+------+  const [loading, setLoading] = useState(true);
+------+  const [refreshing, setRefreshing] = useState(false);
+------+
+------+  useEffect(() => {
+------+    fetchStocks();
+------+  }, []);
+------+
+------+  const fetchStocks = async () => {
+------+    try {
+------+      const response = await api.get('/api/tv-stock');
+------+      setStocks(response.data.stocks || []);
+------+    } catch (error) {
+------+      console.error('Error fetching stocks:', error);
+------+    } finally {
+------+      setLoading(false);
+------+      setRefreshing(false);
+------+    }
+------+  };
+------+
+------+  const onRefresh = () => {
+------+    setRefreshing(true);
+------+    fetchStocks();
+------+  };
+------   
+------   return (
+------     <SafeAreaView style={styles.container} edges={['top']}>
+------@@ -17,13 +42,45 @@ export default function TVStock() {
 ------           <Ionicons name="arrow-back" size={24} color={Colors.primary} />
 ------         </TouchableOpacity>
-------         <Text style={styles.title}>Mobile Stock</Text>
--------        <TouchableOpacity style={styles.addButton}>
-------+        <TouchableOpacity style={styles.addButton} onPress={() => router.push('/add-mobile-stock')}>
-------           <Ionicons name="add-circle" size={32} color={Colors.primary} />
-------         </TouchableOpacity>
+------         <Text style={styles.title}>TV Stock</Text>
+-------        <View style={{ width: 40 }} />
+-------      </View>
+-------      <View style={styles.content}>
+-------        <Ionicons name="tv" size={64} color={Colors.textSecondary} />
+-------        <Text style={styles.text}>TV Stock Module</Text>
+-------        <Text style={styles.subtext}>Coming Soon</Text>
+------+        <TouchableOpacity style={styles.addButton} onPress={() => router.push('/add-tv-stock')}>
+------+          <Ionicons name="add-circle" size={32} color={Colors.primary} />
+------+        </TouchableOpacity>
 ------       </View>
+------+      {loading ? (
+------+        <View style={styles.loadingContainer}>
+------+          <ActivityIndicator size="large" color={Colors.primary} />
+------+        </View>
+------+      ) : (
+------+        <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
+------+          {stocks.length === 0 ? (
+------+            <View style={styles.emptyContainer}>
+------+              <Ionicons name="tv-outline" size={64} color={Colors.textSecondary} />
+------+              <Text style={styles.emptyText}>No TV stock available</Text>
+------+            </View>
+------+          ) : (
+------+            stocks.map((stock) => (
+------+              <View key={stock.stock_id} style={styles.card}>
+------+                <View style={styles.cardHeader}>
+------+                  <Ionicons name="tv" size={24} color={Colors.primary} />
+------+                  <View style={styles.cardHeaderText}>
+------+                    <Text style={styles.cardBrand}>{stock.display_size}&quot; TV</Text>
+------+                    <Text style={styles.cardSerial}>{stock.resolution || 'N/A'}</Text>
+------+                  </View>
+------+                  <View style={styles.quantityBadge}>
+------+                    <Text style={styles.quantityText}>{stock.quantity}</Text>
+------+                  </View>
+------+                </View>
+------+                <View style={styles.cardBody}>
+------+                  <View style={styles.specRow}>
+------+                    <Text style={styles.specLabel}>Price:</Text>
+------+                    <Text style={styles.specValue}>₹{stock.purchase_price}</Text>
+------+                  </View>
+------+                </View>
+------+              </View>
+------+            ))
+------+          )}
+------+        </ScrollView>
+------+      )}
+------     </SafeAreaView>
+------   );
+------ }
+------@@ -33,7 +90,21 @@ const styles = StyleSheet.create({
+------   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 12, backgroundColor: Colors.surface, borderBottomWidth: 1, borderBottomColor: Colors.border },
+------   backButton: { padding: 8 },
+------   title: { fontSize: 20, fontWeight: 'bold', color: Colors.text },
+-------  content: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 16 },
+-------  text: { fontSize: 18, fontWeight: '600', color: Colors.text, marginTop: 16 },
+-------  subtext: { fontSize: 14, color: Colors.textSecondary, marginTop: 8 },
+------+  addButton: { padding: 8 },
+------+  loadingContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+------+  scrollView: { flex: 1 },
+------+  scrollContent: { padding: 16 },
+------+  emptyContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingTop: 100 },
+------+  emptyText: { fontSize: 16, color: Colors.textSecondary, marginTop: 16 },
+------+  card: { backgroundColor: Colors.surface, borderRadius: 12, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: Colors.border },
+------+  cardHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
+------+  cardHeaderText: { flex: 1, marginLeft: 12 },
+------+  cardBrand: { fontSize: 16, fontWeight: '600', color: Colors.text },
+------+  cardSerial: { fontSize: 14, color: Colors.textSecondary, marginTop: 2 },
+------+  quantityBadge: { backgroundColor: Colors.primary, borderRadius: 12, paddingHorizontal: 8, paddingVertical: 4 },
+------+  quantityText: { color: 'white', fontSize: 12, fontWeight: '600' },
+------+  cardBody: { paddingTop: 8, borderTopWidth: 1, borderTopColor: Colors.border },
+------+  specRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 },
+------+  specLabel: { fontSize: 14, color: Colors.textSecondary },
+------+  specValue: { fontSize: 14, fontWeight: '500', color: Colors.text },
+------ });
+------\ No newline at end of file
+------diff --git a/model.patch b/model.patch
+------index d246947..a1570cb 100644
+--------- a/model.patch
+------+++ b/model.patch
+------@@ -1,13 +0,0 @@
+-------diff --git a/frontend/app/mobile-stock.tsx b/frontend/app/mobile-stock.tsx
+-------index 930660a..7fc0a64 100644
+---------- a/frontend/app/mobile-stock.tsx
+-------+++ b/frontend/app/mobile-stock.tsx
+-------@@ -51,7 +51,7 @@ export default function MobileStock() {
+-------           <Ionicons name="arrow-back" size={24} color={Colors.primary} />
+-------         </TouchableOpacity>
+-------         <Text style={styles.title}>Mobile Stock</Text>
+--------        <TouchableOpacity style={styles.addButton}>
+-------+        <TouchableOpacity style={styles.addButton} onPress={() => router.push('/add-mobile-stock')}>
+-------           <Ionicons name="add-circle" size={32} color={Colors.primary} />
+-------         </TouchableOpacity>
+-------       </View>
