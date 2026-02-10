@@ -9,6 +9,30 @@ import { api } from '../services/api';
 
 export default function TVStock() {
   const router = useRouter();
+  const [stocks, setStocks] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+
+  useEffect(() => {
+    fetchStocks();
+  }, []);
+
+  const fetchStocks = async () => {
+    try {
+      const response = await api.get('/api/tv-stock');
+      setStocks(response.data.stocks || []);
+    } catch (error) {
+      console.error('Error fetching stocks:', error);
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  };
+
+  const onRefresh = () => {
+    setRefreshing(true);
+    fetchStocks();
+  };
   
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
@@ -18,13 +42,45 @@ export default function TVStock() {
           <Ionicons name="arrow-back" size={24} color={Colors.primary} />
         </TouchableOpacity>
         <Text style={styles.title}>TV Stock</Text>
-        <View style={{ width: 40 }} />
+        <TouchableOpacity style={styles.addButton} onPress={() => router.push('/add-tv-stock')}>
+          <Ionicons name="add-circle" size={32} color={Colors.primary} />
+        </TouchableOpacity>
       </View>
-      <View style={styles.content}>
-        <Ionicons name="tv" size={64} color={Colors.textSecondary} />
-        <Text style={styles.text}>TV Stock Module</Text>
-        <Text style={styles.subtext}>Coming Soon</Text>
-      </View>
+      {loading ? (
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color={Colors.primary} />
+        </View>
+      ) : (
+        <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
+          {stocks.length === 0 ? (
+            <View style={styles.emptyContainer}>
+              <Ionicons name="tv-outline" size={64} color={Colors.textSecondary} />
+              <Text style={styles.emptyText}>No TV stock available</Text>
+            </View>
+          ) : (
+            stocks.map((stock) => (
+              <View key={stock.stock_id} style={styles.card}>
+                <View style={styles.cardHeader}>
+                  <Ionicons name="tv" size={24} color={Colors.primary} />
+                  <View style={styles.cardHeaderText}>
+                    <Text style={styles.cardBrand}>{stock.display_size}" TV</Text>
+                    <Text style={styles.cardSerial}>{stock.resolution || 'N/A'}</Text>
+                  </View>
+                  <View style={styles.quantityBadge}>
+                    <Text style={styles.quantityText}>{stock.quantity}</Text>
+                  </View>
+                </View>
+                <View style={styles.cardBody}>
+                  <View style={styles.specRow}>
+                    <Text style={styles.specLabel}>Price:</Text>
+                    <Text style={styles.specValue}>₹{stock.purchase_price}</Text>
+                  </View>
+                </View>
+              </View>
+            ))
+          )}
+        </ScrollView>
+      )}
     </SafeAreaView>
   );
 }
