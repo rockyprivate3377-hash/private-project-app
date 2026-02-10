@@ -313,6 +313,54 @@ async def get_accessories_stock(current_user: dict = Depends(get_current_user)):
     finally:
         await db.close()
 
+@api_router.get("/accessories-stock/{stock_id}")
+async def get_accessories_stock_by_id(stock_id: int, current_user: dict = Depends(get_current_user)):
+    """Get accessories stock by ID"""
+    db = await get_db()
+    try:
+        cursor = await db.execute("SELECT * FROM accessories_stock WHERE stock_id = ?", (stock_id,))
+        row = await cursor.fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Stock not found")
+        return dict(row)
+    finally:
+        await db.close()
+
+@api_router.put("/accessories-stock/{stock_id}")
+async def update_accessories_stock(stock_id: int, stock: AccessoriesStockCreate, current_user: dict = Depends(get_current_user)):
+    """Update accessories stock"""
+    db = await get_db()
+    try:
+        await db.execute(
+            """UPDATE accessories_stock SET serial_number = ?, type = ?, brand = ?, model = ?,
+               quantity = ?, purchase_price = ?, description = ?, distributor_name = ?,
+               distributor_number = ?, distributor_address = ? WHERE stock_id = ?""",
+            (stock.serial_number, stock.type, stock.brand, stock.model, stock.quantity,
+             stock.purchase_price, stock.description, stock.distributor_name,
+             stock.distributor_number, stock.distributor_address, stock_id)
+        )
+        await db.commit()
+        return {"message": "Stock updated successfully"}
+    except Exception as e:
+        logger.error(f"Error updating stock: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+    finally:
+        await db.close()
+
+@api_router.delete("/accessories-stock/{stock_id}")
+async def delete_accessories_stock(stock_id: int, current_user: dict = Depends(get_current_user)):
+    """Delete accessories stock"""
+    db = await get_db()
+    try:
+        await db.execute("DELETE FROM accessories_stock WHERE stock_id = ?", (stock_id,))
+        await db.commit()
+        return {"message": "Stock deleted successfully"}
+    except Exception as e:
+        logger.error(f"Error deleting stock: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+    finally:
+        await db.close()
+
 # ==================== TV STOCK ENDPOINTS ====================
 
 @api_router.post("/tv-stock")
