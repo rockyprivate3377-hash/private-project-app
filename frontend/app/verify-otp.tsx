@@ -262,4 +262,25 @@ const styles = StyleSheet.create({
     color: Colors.text,
     lineHeight: 18,
   },
+  devModeBox: {
+    flexDirection: 'row',
+    backgroundColor: '#d1fae5',
+    padding: 16,
+    borderRadius: 12,
+    gap: 12,
+    marginBottom: 16,
+    alignItems: 'center',
+  },
+  devModeText: {
+    flex: 1,
+    fontSize: 14,
+    color: '#065f46',
+    fontWeight: '600',
+  },
+  devOtpCode: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    letterSpacing: 2,
+    color: '#059669',
+  },
 });
