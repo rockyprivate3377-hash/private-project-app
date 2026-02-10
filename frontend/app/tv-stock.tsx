@@ -59,7 +59,12 @@ export default function TVStock() {
             </View>
           ) : (
             stocks.map((stock) => (
-              <View key={stock.stock_id} style={styles.card}>
+              <TouchableOpacity 
+                key={stock.stock_id} 
+                style={styles.card}
+                onPress={() => router.push(`/tv-stock-detail?id=${stock.stock_id}`)}
+                activeOpacity={0.7}
+              >
                 <View style={styles.cardHeader}>
                   <Ionicons name="tv" size={24} color={Colors.primary} />
                   <View style={styles.cardHeaderText}>
