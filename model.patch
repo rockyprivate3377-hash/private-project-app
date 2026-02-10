@@ -1,0 +1,13 @@
+diff --git a/frontend/app/mobile-stock.tsx b/frontend/app/mobile-stock.tsx
+index 930660a..7fc0a64 100644
+--- a/frontend/app/mobile-stock.tsx
++++ b/frontend/app/mobile-stock.tsx
+@@ -51,7 +51,7 @@ export default function MobileStock() {
+           <Ionicons name="arrow-back" size={24} color={Colors.primary} />
+         </TouchableOpacity>
+         <Text style={styles.title}>Mobile Stock</Text>
+-        <TouchableOpacity style={styles.addButton}>
++        <TouchableOpacity style={styles.addButton} onPress={() => router.push('/add-mobile-stock')}>
+           <Ionicons name="add-circle" size={32} color={Colors.primary} />
+         </TouchableOpacity>
+       </View>
