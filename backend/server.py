@@ -204,6 +204,54 @@ async def get_mobile_stock_by_id(
     finally:
         await db.close()
 
+@api_router.put("/mobile-stock/{stock_id}")
+async def update_mobile_stock(
+    stock_id: int,
+    stock: MobileStockCreate,
+    current_user: dict = Depends(get_current_user)
+):
+    """Update mobile stock"""
+    db = await get_db()
+    try:
+        await db.execute(
+            """UPDATE mobile_stock SET
+                phone_type = ?, serial_number = ?, brand = ?, model = ?,
+                ram = ?, rom = ?, quantity = ?, purchase_price = ?,
+                mop = ?, description = ?, distributor_name = ?,
+                distributor_number = ?, distributor_address = ?
+            WHERE stock_id = ?""",
+            (
+                stock.phone_type, stock.serial_number, stock.brand, stock.model,
+                stock.ram, stock.rom, stock.quantity, stock.purchase_price,
+                stock.mop, stock.description, stock.distributor_name,
+                stock.distributor_number, stock.distributor_address, stock_id
+            )
+        )
+        await db.commit()
+        return {"message": "Stock updated successfully"}
+    except Exception as e:
+        logger.error(f"Error updating stock: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+    finally:
+        await db.close()
+
+@api_router.delete("/mobile-stock/{stock_id}")
+async def delete_mobile_stock(
+    stock_id: int,
+    current_user: dict = Depends(get_current_user)
+):
+    """Delete mobile stock"""
+    db = await get_db()
+    try:
+        await db.execute("DELETE FROM mobile_stock WHERE stock_id = ?", (stock_id,))
+        await db.commit()
+        return {"message": "Stock deleted successfully"}
+    except Exception as e:
+        logger.error(f"Error deleting stock: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+    finally:
+        await db.close()
+
 # ==================== ACCESSORIES STOCK ENDPOINTS ====================
 
 @api_router.post("/accessories-stock")
