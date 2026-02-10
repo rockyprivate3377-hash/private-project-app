@@ -17,8 +17,8 @@ import { api, useAuth } from '../contexts/AuthContext';
 import { Colors } from '../constants/Colors';
 
 export default function VerifyOTP() {
-  const { email } = useLocalSearchParams();
-  const [otp, setOtp] = useState('');
+  const { email, devOtp } = useLocalSearchParams();
+  const [otp, setOtp] = useState(devOtp ? String(devOtp) : '');
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   const { login } = useAuth();
