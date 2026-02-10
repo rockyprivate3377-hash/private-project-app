@@ -81,7 +81,7 @@ export default function TVStock() {
                     <Text style={styles.specValue}>₹{stock.purchase_price}</Text>
                   </View>
                 </View>
-              </View>
+              </TouchableOpacity>
             ))
           )}
         </ScrollView>
