@@ -1,14 +1,39 @@
-import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, ActivityIndicator, RefreshControl } from 'react-native';
+import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
 import { Header } from '../components/Header';
 import { Colors } from '../constants/Colors';
+import { api } from '../contexts/AuthContext';
 
-export default function AccessoriesStock() {
+export default function AccessoriesStockScreen() {
+  const [stocks, setStocks] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const router = useRouter();
-  
+
+  useEffect(() => {
+    fetchStocks();
+  }, []);
+
+  const fetchStocks = async () => {
+    try {
+      const response = await api.get('/api/accessories-stock');
+      setStocks(response.data.stocks || []);
+    } catch (error) {
+      console.error('Error fetching stocks:', error);
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  };
+
+  const onRefresh = () => {
+    setRefreshing(true);
+    fetchStocks();
+  };
+
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <Header />
@@ -17,13 +42,46 @@ export default function AccessoriesStock() {
           <Ionicons name="arrow-back" size={24} color={Colors.primary} />
         </TouchableOpacity>
         <Text style={styles.title}>Accessories Stock</Text>
-        <View style={{ width: 40 }} />
+        <TouchableOpacity style={styles.addButton} onPress={() => router.push('/add-accessories-stock')}>
+          <Ionicons name="add-circle" size={32} color={Colors.primary} />
+        </TouchableOpacity>
       </View>
-      <View style={styles.content}>
-        <Ionicons name="headset" size={64} color={Colors.textSecondary} />
-        <Text style={styles.text}>Accessories Stock Module</Text>
-        <Text style={styles.subtext}>Coming Soon</Text>
-      </View>
+
+      {loading ? (
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color={Colors.primary} />
+        </View>
+      ) : (
+        <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>
+          {stocks.length === 0 ? (
+            <View style={styles.emptyContainer}>
+              <Ionicons name="headset-outline" size={64} color={Colors.textSecondary} />
+              <Text style={styles.emptyText}>No accessories stock available</Text>
+            </View>
+          ) : (
+            stocks.map((stock) => (
+              <View key={stock.stock_id} style={styles.card}>
+                <View style={styles.cardHeader}>
+                  <Ionicons name="headset" size={24} color={Colors.primary} />
+                  <View style={styles.cardHeaderText}>
+                    <Text style={styles.cardBrand}>{stock.brand} {stock.model}</Text>
+                    <Text style={styles.cardSerial}>{stock.type}</Text>
+                  </View>
+                  <View style={styles.quantityBadge}>
+                    <Text style={styles.quantityText}>{stock.quantity}</Text>
+                  </View>
+                </View>
+                <View style={styles.cardBody}>
+                  <View style={styles.specRow}>
+                    <Text style={styles.specLabel}>Price:</Text>
+                    <Text style={styles.specValue}>₹{stock.purchase_price}</Text>
+                  </View>
+                </View>
+              </View>
+            ))
+          )}
+        </ScrollView>
+      )}
     </SafeAreaView>
   );
 }
@@ -33,7 +91,21 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 12, backgroundColor: Colors.surface, borderBottomWidth: 1, borderBottomColor: Colors.border },
   backButton: { padding: 8 },
   title: { fontSize: 20, fontWeight: 'bold', color: Colors.text },
-  content: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 16 },
-  text: { fontSize: 18, fontWeight: '600', color: Colors.text, marginTop: 16 },
-  subtext: { fontSize: 14, color: Colors.textSecondary, marginTop: 8 },
+  addButton: { padding: 4 },
+  loadingContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  scrollView: { flex: 1 },
+  scrollContent: { padding: 16 },
+  emptyContainer: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 64 },
+  emptyText: { fontSize: 18, fontWeight: '600', color: Colors.text, marginTop: 16 },
+  card: { backgroundColor: Colors.surface, borderRadius: 12, padding: 16, marginBottom: 16, elevation: 2, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.1, shadowRadius: 2 },
+  cardHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
+  cardHeaderText: { flex: 1, marginLeft: 12 },
+  cardBrand: { fontSize: 16, fontWeight: '600', color: Colors.text },
+  cardSerial: { fontSize: 12, color: Colors.textSecondary, marginTop: 2 },
+  quantityBadge: { backgroundColor: Colors.primary, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 4 },
+  quantityText: { color: '#fff', fontSize: 14, fontWeight: 'bold' },
+  cardBody: { gap: 8 },
+  specRow: { flexDirection: 'row', justifyContent: 'space-between' },
+  specLabel: { fontSize: 14, color: Colors.textSecondary },
+  specValue: { fontSize: 14, fontWeight: '600', color: Colors.text },
 });
