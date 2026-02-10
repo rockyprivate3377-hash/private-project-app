@@ -9,7 +9,7 @@ import { api } from '../contexts/AuthContext';
 
 export default function Repairs() {
   const router = useRouter();
-  const [repairs, setRepairs] = useState<any[]>([]);
+  const [repairs, setRepairs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
 
