@@ -60,7 +60,12 @@ export default function AccessoriesStockScreen() {
             </View>
           ) : (
             stocks.map((stock) => (
-              <View key={stock.stock_id} style={styles.card}>
+              <TouchableOpacity 
+                key={stock.stock_id} 
+                style={styles.card}
+                onPress={() => router.push(`/accessories-stock-detail?id=${stock.stock_id}`)}
+                activeOpacity={0.7}
+              >
                 <View style={styles.cardHeader}>
                   <Ionicons name="headset" size={24} color={Colors.primary} />
                   <View style={styles.cardHeaderText}>
@@ -77,7 +82,7 @@ export default function AccessoriesStockScreen() {
                     <Text style={styles.specValue}>₹{stock.purchase_price}</Text>
                   </View>
                 </View>
-              </View>
+              </TouchableOpacity>
             ))
           )}
         </ScrollView>
