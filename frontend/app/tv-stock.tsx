@@ -63,7 +63,7 @@ export default function TVStock() {
                 <View style={styles.cardHeader}>
                   <Ionicons name="tv" size={24} color={Colors.primary} />
                   <View style={styles.cardHeaderText}>
-                    <Text style={styles.cardBrand}>{stock.display_size}" TV</Text>
+                    <Text style={styles.cardBrand}>{stock.display_size}&quot; TV</Text>
                     <Text style={styles.cardSerial}>{stock.resolution || 'N/A'}</Text>
                   </View>
                   <View style={styles.quantityBadge}>
